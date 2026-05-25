@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TickWise — Demo dashboard</title>
+  <meta name="description" content="Read-only demo of the TickWise operator dashboard. Sample data, not live.">
+  <meta name="theme-color" content="#0b0e0c">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <div class="demo-banner">DEMO MODE · STATIC SAMPLE DATA · NOT LIVE</div>
+
+  <header class="nav">
+    <a href="/" class="brand" aria-label="TickWise home">
+      <svg class="logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 18 L13 26 L28 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark">TickWise</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/">← back to home</a>
+    </nav>
+  </header>
+
+  <div class="demo-container">
+
+    <div class="demo-h1">
+      <h1>TickWise · Operator dashboard</h1>
+      <div class="sub">data 6s old · last sync 2026-05-25T17:42:18Z</div>
+    </div>
+
+    <!-- actor pills -->
+    <div class="demo-pills">
+      <div class="pill active">⌂ ALL</div>
+      <div class="pill">operator <span style="color:#06120c;background:var(--accent);padding:1px 5px;border-radius:4px;font-size:9px;margin-left:4px;">OP</span></div>
+      <div class="pill">trader-02</div>
+      <div class="pill">trader-03</div>
+    </div>
+
+    <!-- sub-tabs -->
+    <div class="demo-tabs">
+      <a class="active">Overview</a>
+      <a>Revenue</a>
+      <a>Markets</a>
+      <a>Epochs</a>
+      <a>Activity</a>
+      <a>System</a>
+    </div>
+
+    <!-- top stat strip -->
+    <div class="stat-strip">
+      <div class="stat"><div class="lbl">Fleet total</div><div class="val">$870.42</div><div class="sub">+10.5% (5d)</div></div>
+      <div class="stat"><div class="lbl">Deployed</div><div class="val silver">$786.71</div><div class="sub">across 3 actors</div></div>
+      <div class="stat"><div class="lbl">Open positions</div><div class="val">14</div><div class="sub">5 LIP markets</div></div>
+      <div class="stat"><div class="lbl">Open orders</div><div class="val">4</div><div class="sub">all post-only</div></div>
+      <div class="stat"><div class="lbl">Builder vol (epoch)</div><div class="val green">$1,731</div><div class="sub">81 trades</div></div>
+      <div class="stat"><div class="lbl">Days armed</div><div class="val">11</div><div class="sub">0 halt events</div></div>
+    </div>
+
+    <!-- revenue streams panel -->
+    <section class="panel">
+      <div class="ptitle">
+        <h2>Revenue Streams (3)</h2>
+        <span class="pmeta">live · 18s old</span>
+      </div>
+
+      <div class="three-stream">
+        <div class="stream-card lip">
+          <div class="slbl">LIP rebate</div>
+          <div class="sval">$4.37<span class="unit">/d live</span></div>
+          <div class="ssub">fleet, live projection</div>
+        </div>
+        <div class="stream-card rebate">
+          <div class="slbl">Maker rebate</div>
+          <div class="sval">$5.92<span class="unit"> 7d</span></div>
+          <div class="ssub">today $0.00 — disbursed 00:00 UTC</div>
+        </div>
+        <div class="stream-card builder">
+          <div class="slbl">Builder reward</div>
+          <div class="sval">$14.32<span class="unit"> proxy</span></div>
+          <div class="ssub">received · last sweep 2h ago</div>
+        </div>
+      </div>
+
+      <table class="tw-table">
+        <thead>
+          <tr>
+            <th>Actor</th>
+            <th class="right">LIP $/d</th>
+            <th class="right">Rebate today</th>
+            <th class="right">Rebate 7d</th>
+            <th class="right">Epoch vol</th>
+            <th class="right">Builder est</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>operator</td>
+            <td class="right green">$4.17</td>
+            <td class="right">$0.00</td>
+            <td class="right" style="color:#4ea8ff">$5.86</td>
+            <td class="right">$1,720.94</td>
+            <td class="right silver">$14.22</td>
+          </tr>
+          <tr>
+            <td>trader-02</td>
+            <td class="right green">$0.13</td>
+            <td class="right">$0.00</td>
+            <td class="right" style="color:#4ea8ff">$0.04</td>
+            <td class="right">$6.74</td>
+            <td class="right silver">$0.06</td>
+          </tr>
+          <tr>
+            <td>trader-03</td>
+            <td class="right green">$0.07</td>
+            <td class="right">$0.00</td>
+            <td class="right" style="color:#4ea8ff">$0.02</td>
+            <td class="right">$3.72</td>
+            <td class="right silver">$0.04</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- peer benchmark panel -->
+    <section class="panel">
+      <div class="ptitle">
+        <h2>Peer Benchmark</h2>
+        <span class="pmeta">2h old · daily snapshot</span>
+      </div>
+
+      <div class="stat-strip" style="margin-bottom:14px">
+        <div class="stat"><div class="lbl">Our all-time vol</div><div class="val">$2,247</div><div class="sub">3 actors</div></div>
+        <div class="stat"><div class="lbl">Verified on LB?</div><div class="val green">YES</div><div class="sub">since 2026-05-26</div></div>
+        <div class="stat"><div class="lbl">ALL#200 cutoff</div><div class="val silver">$46,268</div><div class="sub">20× gap</div></div>
+        <div class="stat"><div class="lbl">Next peer ahead</div><div class="val silver">Questflow.ai</div><div class="sub">44× our vol</div></div>
+      </div>
+
+      <table class="tw-table">
+        <thead>
+          <tr>
+            <th>Peer</th>
+            <th class="right">DAY rank</th>
+            <th class="right">DAY vol</th>
+            <th class="right">ALL rank</th>
+            <th class="right">ALL vol</th>
+            <th class="right">Users</th>
+            <th class="right">×us</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>EVplusAI</td><td class="right">#12</td><td class="right">$275,962</td><td class="right">#19</td><td class="right">$21,928,189</td><td class="right">247</td><td class="right silver">9760×</td></tr>
+          <tr><td>Rainbow</td><td class="right">#26</td><td class="right">$64,198</td><td class="right">#31</td><td class="right">$8,017,574</td><td class="right">2,536</td><td class="right silver">3568×</td></tr>
+          <tr><td>UnifAI Network</td><td class="right">#71</td><td class="right">$4,650</td><td class="right">#36</td><td class="right">$6,000,895</td><td class="right">515</td><td class="right silver">2670×</td></tr>
+          <tr><td>FereAI.xyz</td><td class="right">#34</td><td class="right">$36,023</td><td class="right">#100</td><td class="right">$640,685</td><td class="right">32</td><td class="right silver">285×</td></tr>
+          <tr><td>PolyQuant</td><td class="right">#52</td><td class="right">$16,462</td><td class="right">#134</td><td class="right">$244,085</td><td class="right">12</td><td class="right silver">109×</td></tr>
+          <tr><td>Questflow.ai</td><td class="right">#145</td><td class="right">$8</td><td class="right">#174</td><td class="right">$98,789</td><td class="right">183</td><td class="right silver">44×</td></tr>
+          <tr class="you">
+            <td>► TickWise (us)</td>
+            <td class="right">not ranked</td>
+            <td class="right">$510</td>
+            <td class="right">not ranked</td>
+            <td class="right">$2,247</td>
+            <td class="right">3</td>
+            <td class="right">1×</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- daily bars -->
+    <section class="panel">
+      <div class="ptitle">
+        <h2>Current epoch · daily fleet revenue</h2>
+        <span class="pmeta">2026-05-24 → 2026-05-30</span>
+      </div>
+      <div class="bar-chart">
+        <div class="bar"><div class="lip" style="height:42px"></div><div class="reb" style="height:8px"></div></div>
+        <div class="bar"><div class="lip" style="height:28px"></div><div class="reb" style="height:12px"></div></div>
+        <div class="bar"><div class="lip" style="height:36px"></div><div class="reb" style="height:6px"></div></div>
+        <div class="bar"><div class="lip" style="height:48px"></div><div class="reb" style="height:10px"></div></div>
+        <div class="bar"><div class="lip" style="height:22px"></div><div class="reb" style="height:14px"></div></div>
+        <div class="bar"><div class="lip" style="height:0"></div><div class="reb" style="height:0"></div></div>
+        <div class="bar"><div class="lip" style="height:0"></div><div class="reb" style="height:0"></div></div>
+      </div>
+      <div class="bar-labels">
+        <span>05-24</span><span>05-25</span><span>05-26</span><span>05-27</span><span>05-28</span><span>05-29</span><span>05-30</span>
+      </div>
+      <div class="pmeta" style="margin-top:8px">LIP green · maker rebate blue · future days dashed</div>
+    </section>
+
+    <!-- sell decider panel -->
+    <section class="panel">
+      <div class="ptitle">
+        <h2>Sell Decider</h2>
+        <span class="pmeta">12 pos evaluated · 0 SELL triggered · DRY-RUN</span>
+      </div>
+      <table class="tw-table">
+        <thead>
+          <tr>
+            <th>Actor</th>
+            <th>Market</th>
+            <th>Side</th>
+            <th class="right">Size</th>
+            <th class="right">Eff PnL</th>
+            <th class="right">Slip</th>
+            <th>Decision</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>operator</td><td>Solstice $100M FDV</td><td>Yes</td><td class="right">260.00</td><td class="right green">+6.3%</td><td class="right">1.41%</td><td class="silver">HOLD</td></tr>
+          <tr><td>operator</td><td>Solstice $100M FDV</td><td>No</td><td class="right">737.19</td><td class="right red">-20.8%</td><td class="right">2.23%</td><td class="silver">HOLD (hedge-pair, opted out)</td></tr>
+          <tr><td>operator</td><td>MicroStrategy BTC June</td><td>Yes</td><td class="right">200.00</td><td class="right red">-9.8%</td><td class="right">2.10%</td><td class="silver">HOLD (hedge-pair, opted out)</td></tr>
+          <tr><td>operator</td><td>MicroStrategy BTC June</td><td>No</td><td class="right">200.00</td><td class="right green">+3.5%</td><td class="right">0.15%</td><td class="silver">HOLD (hedge-pair, opted out)</td></tr>
+          <tr><td>operator</td><td>Starmer out by June 30</td><td>Yes</td><td class="right">400.00</td><td class="right red">-4.1%</td><td class="right">0.00%</td><td class="silver">HOLD</td></tr>
+          <tr><td>trader-02</td><td>Solstice $100M FDV</td><td>Yes</td><td class="right">4.26</td><td class="right green">+10.3%</td><td class="right">0.00%</td><td class="silver">HOLD</td></tr>
+          <tr><td>trader-03</td><td>Solstice $300M FDV</td><td>Yes</td><td class="right">4.94</td><td class="right green">+8.3%</td><td class="right">0.00%</td><td class="silver">HOLD</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="logo small" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 18 L13 26 L28 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>TickWise demo · static sample data · <a href="/">home</a></span>
+      </div>
+      <div class="footer-meta">
+        <span>Not financial advice.</span>
+        <span>Not live numbers.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

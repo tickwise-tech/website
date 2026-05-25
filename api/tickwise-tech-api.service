@@ -1,0 +1,28 @@
+[Unit]
+Description=tickwise.tech marketing-site API (signup endpoint)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/tickwise-tech-api
+Environment="TICKWISE_SUBSCRIBERS_PATH=/var/lib/tickwise-tech/subscribers.jsonl"
+ExecStart=/opt/tickwise-tech-api/.venv/bin/uvicorn subscribe:app --host 127.0.0.1 --port 8001
+Restart=on-failure
+RestartSec=5
+# hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/tickwise-tech
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

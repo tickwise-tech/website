@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TickWise — AI-assisted liquidity engine for Polymarket</title>
+  <meta name="description" content="TickWise is an AI-assisted, multi-actor liquidity engine for Polymarket. Spread-resting maker quotes, hedge-pair LIP harvest, software-defined risk rules, no predictive oracle.">
+  <meta name="theme-color" content="#0b0e0c">
+  <meta property="og:title" content="TickWise — AI-assisted liquidity engine for Polymarket">
+  <meta property="og:description" content="Multi-actor maker bot harvesting LIP rebates, maker rebates, and weekly builder rewards on Polymarket. Open source, coming soon.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tickwise.tech">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="/" class="brand" aria-label="TickWise home">
+      <svg class="logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 18 L13 26 L28 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark">TickWise</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/demo.html">Demo dashboard</a>
+      <a href="#how">How it works</a>
+      <a href="#oss">Open source</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="status">
+        <span class="status-dot"></span>
+        <span class="status-label">Live on Polymarket · Closed beta</span>
+      </div>
+      <h1>An AI-assisted liquidity engine for prediction markets.</h1>
+      <p class="lede">
+        TickWise rests post-only quotes inside the spread on operator-selected event markets, harvesting LIP rebates, maker rebates, and weekly builder rewards through a single registered builder code that aggregates fleet volume across an arbitrary number of sub-trader wallets. Configurable LLM news pipeline. Independent mid-drift watcher. Multi-actor architecture is fully non-custodial — each sub-trader retains their own signer key, deposit wallet, and capital. Deterministic strategy. No predictive oracle.
+      </p>
+      <div class="cta-row">
+        <a class="cta primary" href="/demo.html">View demo dashboard →</a>
+        <a class="cta ghost" href="#oss">Open source soon</a>
+      </div>
+    </section>
+
+    <section id="how" class="grid">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h2>Spread-resting maker quotes</h2>
+        <p>Post-only limit orders sit inside the spread on liquidity-incentive-eligible markets. Every fill earns the maker rebate plus a share of Polymarket's daily LIP pool.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h2>Multi-actor builder attribution</h2>
+        <p>Operator + N sub-traders all route through one TickWise builder code. Volume aggregates for weekly builder rewards. Sub-traders stay non-custodial — own keys, own deposit wallets.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h2>Configurable LLM news pipeline</h2>
+        <p>Pluggable LLM scores live market-subject feeds. An independent mid-drift watcher halts quoting on stealth moves. Risk rules live in code + config, not in vibes.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h2>Hedge-pair LIP harvest</h2>
+        <p>Both sides of an event market held simultaneously. Rebate income compounds while resolution outcome covers the position. Asymmetric upside when one side resolves into the heavier leg.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">05</div>
+        <h2>Slippage-aware exits</h2>
+        <p>Sell decisions walk the order book to compute effective fill price after slippage and latency buffer. Take-profit, stop-loss, and emergency-exit thresholds are per-market configurable.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">06</div>
+        <h2>Software-defined risk</h2>
+        <p>Every behavioral knob — anti-cascade caps, drift thresholds, sell rules, LIP-pool minimums — lives in a single hot-reloadable JSON config. Edit a value, next cron tick reads it.</p>
+      </div>
+    </section>
+
+    <section id="oss" class="oss-block">
+      <h2>Open source — coming soon.</h2>
+      <p>
+        TickWise will be released under a permissive open-source license. Self-host with your own VPS, your own Polymarket account, and your own builder code. Friends-and-family bring-your-own-capital setups stay non-custodial by design.
+      </p>
+      <p class="small">
+        We're in burn-in until the first weekly builder-reward cycle settles. GitHub link will land here when the repo is public.
+      </p>
+    </section>
+
+    <section class="signup">
+      <h2>Stay in the loop.</h2>
+      <p>Get notified when the GitHub repo opens and the closed beta cracks.</p>
+      <form id="signup-form" class="signup-form" novalidate>
+        <input
+          type="email"
+          name="email"
+          id="signup-email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+          aria-label="Email address"
+        />
+        <button type="submit" id="signup-submit">Notify me</button>
+      </form>
+      <div id="signup-msg" class="signup-msg" role="status" aria-live="polite"></div>
+    </section>
+
+    <script>
+      (function () {
+        const form = document.getElementById('signup-form');
+        const input = document.getElementById('signup-email');
+        const btn = document.getElementById('signup-submit');
+        const msg = document.getElementById('signup-msg');
+
+        function setMsg(text, kind) {
+          msg.textContent = text;
+          msg.className = 'signup-msg ' + (kind || '');
+        }
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const email = (input.value || '').trim();
+          if (!email || !email.includes('@') || email.length > 200) {
+            setMsg('Looks invalid. Try again?', 'err');
+            return;
+          }
+          btn.disabled = true;
+          setMsg('Submitting…', '');
+          try {
+            const r = await fetch('/api/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email })
+            });
+            if (r.ok) {
+              setMsg("You're on the list. We'll email tickwise@tickwise.tech when the repo opens.", 'ok');
+              input.value = '';
+            } else if (r.status === 409) {
+              setMsg('Already on the list. We have you.', 'ok');
+            } else if (r.status === 429) {
+              setMsg('Slow down — too many requests. Try again in a minute.', 'err');
+            } else {
+              setMsg('Something went wrong (HTTP ' + r.status + '). Try again later.', 'err');
+            }
+          } catch (err) {
+            setMsg('Network error. Try again later.', 'err');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      })();
+    </script>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="logo small" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 18 L13 26 L28 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>TickWise · <a href="mailto:tickwise@tickwise.tech">tickwise@tickwise.tech</a></span>
+      </div>
+      <div class="footer-meta">
+        <span>Not a predictive oracle.</span>
+        <span>Not financial advice.</span>
+        <span>Not a custodial service.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
